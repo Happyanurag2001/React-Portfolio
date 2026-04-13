@@ -1,36 +1,85 @@
+
 @import "tailwindcss";
 
 @font-face {
-    font-family: font1;
-    src: url(../public/fonts/Lausanne-300.woff2);
+  font-family: font1;
+  src: url(../public/fonts/Lausanne-300.woff2);
 }
 @font-face {
-    font-family: font2;
-    src: url(../public/fonts/Lausanne-500.woff2);
+  font-family: font2;
+  src: url(../public/fonts/Lausanne-500.woff2);
 }
 
-
-.moveX{
-    animation-name: moveAnimation;
-    animation-duration: 10s;
-    animation-iteration-count: infinite;
-    animation-timing-function: linear;
+.moveX {
+  animation-name: moveAnimation;
+  animation-duration: 10s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
 }
 
-.moveLink{
+.moveLink {
+  opacity: 0;
+  transition: all ease 0.3s;
+}
+
+.link:hover .moveLink {
+  opacity: 1;
+}
+.typewriter {
+  overflow: hidden;
+
+  white-space: nowrap;
+  border-right: 2px solid #000000;
+  width: fit-content;
+  max-width: 100%; /* prevents overflow */
+
+  animation: typing 1s steps(100, end) 2s forwards,
+    blink 0.8s step-end infinite 2s;
+}
+
+/* typing effect */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* blinking cursor */
+@keyframes blink {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #c82500;
+  }
+}
+
+@media (max-width: 768px) {
+  .typewriter {
+    white-space: normal;
+    border-right: none;
+    animation: fadeIn 1s 2s forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
     opacity: 0;
-    transition: all ease 0.3s;
-}
-
-.link:hover .moveLink{
+  }
+  to {
     opacity: 1;
+  }
 }
 
 @keyframes moveAnimation {
-    from{
-        transform: translateX(0);
-    }
-    to{
-        transform: translateX(-100%);
-    }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
 }

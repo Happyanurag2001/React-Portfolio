@@ -12,8 +12,14 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <Stairs>
         <NavContext>
           <App />
+
         </NavContext>
       </Stairs>
+      
     </BrowserRouter>
   </React.StrictMode>,
+
+  
+
 )
+
